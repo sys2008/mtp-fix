@@ -1,0 +1,5 @@
+#!/bin/sh
+# Launch the real MTP server in a private mount namespace with /userdisk/debian
+# masked by an empty tmpfs. This keeps the MTP directory scan away from the
+# chroot's recursive bind mounts while preserving the normal /userdisk tree.
+exec /userdisk/ns-unshare --mask-debian /userdisk/mtp_fix/mtp-server "$@"
